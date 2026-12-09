@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This folder contains research questions that drive knowledge graph construction for drug discovery and repurposing. These questions are designed to:
+The competency questions (`docs/competency-questions-catalog.md`, `docs/competency-questions-paul.md`) drive knowledge graph construction for drug discovery and repurposing. These questions are designed to:
 
 1. **Scope the platform** - Define what the system should be able to answer
 2. **Validate the architecture** - Serve as benchmark queries for testing
@@ -112,20 +112,20 @@ A runner PASS means the discovered graph matches the gold standard. It says noth
 
 ## Review loop: lessons from the 2026-02-07 V1 to V2 exchange
 
-Six CQ reports were reviewed (V1), rebutted by the report author, the review skill was revised, and the reports were re-reviewed (V2). Evidence set: `lifesciences-deepagents/output/cqs/initial-claude-skills-validation/` (start with `COMPARISON-V1-vs-V2-reviews.md` and `REBUTTAL-VINDICATION-EVIDENCE.md`). The rules that came out of it are implemented in `biosciences-reporting-quality-review`:
+Six CQ reports were reviewed (V1), rebutted by the report author, the review skill was revised, and the reports were re-reviewed (V2). Evidence set: `lifesciences-deepagents/output/cqs/initial-claude-skills-validation/` (start with `COMPARISON-V1-vs-V2-reviews.md` and `REBUTTAL-VINDICATION-EVIDENCE.md`). Rules 1 to 3 came out of that exchange and are implemented in `biosciences-reporting-quality-review`. Rules 4 and 5 were added afterwards (open-biosciences-plugins#33, and the V3 re-review in `lifesciences-deepagents`); V2 only observed that most "failures" were declared scope limitations (`COMPARISON-V1-vs-V2-reviews.md:163`).
 
 1. **Check the knowledge graph JSON first.** "Not documented in the report" is not "not executed". Entities present in the graph but missing from the report table are a presentation failure (PARTIAL); entities absent from the graph with no tool call are a protocol failure (FAIL).
 2. **Identify the template before applying criteria.** Disease CURIEs are not required for gene-network (Template 2) or mechanism (Template 6) reports unless drug or trial discovery was performed. Applying drug-discovery criteria to them produced false FAILs in V1.
 3. **Paraphrase is not hallucination; unsourced statistics are.** Rewording UniProt function text faithfully is acceptable. Invented NCT IDs, drug names, CURIEs, FDA approval years, and prevalence figures without a tool source are not.
-4. **Declared scope limits are PARTIAL, undeclared omissions are FAIL.** A report that states what it skipped and why (for example "NCT IDs not verified") is scored PARTIAL; disclosure never earns PASS.
-5. **Rebuttals are evidence requests, not verdicts.** An author may contest a finding but must concede real gaps and cite tool output, a graph entry, or a skill line. Any rubric change a rebuttal prompts is logged separately from score changes caused by new evidence.
+4. **Declared scope limits are PARTIAL, undeclared omissions are FAIL** (added in #33). A report that states what it skipped and why is scored PARTIAL; disclosure never earns PASS. Trial-ID verification (Dimension 8) and hallucination risk (Dimension 10) are exempt: disclosing that NCT IDs were not verified does not make them trustworthy.
+5. **Rebuttals are evidence requests, not verdicts** (added in #33). An author may contest a finding but must concede real gaps and cite tool output, a graph entry, or a skill line. Any rubric change a rebuttal prompts is logged separately from score changes caused by new evidence.
 
 ### Known limits of the V2 result
 
 - V2 was scored with a rubric rewritten in response to the rebuttals, so "4/4 rebuttals vindicated" is not independent confirmation.
-- The summary documents disagree on the V1 baseline (0/6 PASS in `REVIEW-SUMMARY.md`, 2/6 in `REBUTTAL-VINDICATION-EVIDENCE.md`, "4/6 PARTIAL/FAIL" in `VERDICT-SUMMARY.md`). Do not cite the "67% improvement" figure.
+- The summary documents disagree on the V1 baseline: 0/6 PASS in `REVIEW-SUMMARY.md` against 2/6 PASS in `REBUTTAL-VINDICATION-EVIDENCE.md`. ("4/6 PARTIAL/FAIL" in `VERDICT-SUMMARY.md` is just the complement of 2/6.) The "67% improvement" figure rests on the 2/6 baseline; do not cite it.
 - CQ4 is listed as "new" in the comparison although a V1 CQ4 review exists.
 - Four of the six reports had no knowledge-graph JSON, so the graph-first rule could only be applied to CQ1 and CQ2.
-- V2 rated the ">50% of cancers" claim in CQ1 as low risk; the current skill text counts it as a potential hallucination (see Dimension 10 worked example).
+- V2 rated the ">50% of cancers" claim in CQ1 as low risk, although the review skill already listed unsourced statistics as hallucination. open-biosciences-plugins#33 adds a worked example so the rule is unambiguous.
 
 For automated replay and diffing of CQ runs, see `biosciences-mcp/scripts/validation/cq_replay.py` and `cq_diff.py`.
