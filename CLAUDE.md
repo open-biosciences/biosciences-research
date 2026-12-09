@@ -66,6 +66,7 @@ biosciences-research/
 
 - **15 CQs** (CQ1–CQ15) in `docs/competency-questions-catalog.md` — structured research questions driving knowledge graph construction, spanning FOP mechanisms, Alzheimer's, MAPK signaling, synthetic lethality, drug safety, and clinical trials
 - **12 oncology CQs** from Paul Zamora in `docs/competency-questions-paul.md` — Doxorubicin toxicity, tumor microenvironment, NSCLC synthetic lethality
+- **CQ guidance** in `docs/competency-questions-guidance.md` — how to run and review a competency question (execution modes, review-loop lessons, known limits)
 - **Prior art & API patterns** in `docs/prior-art-api-patterns.md` — positions work within STRING, TRAPI, BioThings landscape
 - Each CQ documents: question, key entities with CURIEs, workflow steps, target `group_id` for Graphiti persistence
 - CQs use the Fuzzy-to-Fact protocol and `lifesciences-graph-builder` skill
